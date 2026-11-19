@@ -1,6 +1,6 @@
 name: Test 518
 
-on: [push, workflow_dispatch]
+on: [workflow_dispatch]
 
 permissions:
   contents: read
