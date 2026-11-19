@@ -1,0 +1,25 @@
+name: Reproduce missing NuGet annotation
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        fail-fast: false
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@main
+
+      - uses: actions/setup-dotnet@main
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore and trigger NU1506
+        run: dotnet restore
