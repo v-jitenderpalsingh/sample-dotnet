@@ -12,14 +12,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     steps:
-      - uses: actions/checkout@main
       - name: Setup .NET
         uses: actions/setup-dotnet@main
         with:
           dotnet-version: '10.0.x'
 
-      - name: Check install-dotnet.sh permissions
-        run: ls -l externals/install-dotnet.sh
+      - name: Check installer permissions
+        run: ls -l "$RUNNER_TEMP/../_actions/actions/setup-dotnet/main/externals/install-dotnet.sh"
   
   check-fix:
     runs-on: ${{ matrix.os }}
@@ -28,11 +27,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     steps:
-      - uses: actions/checkout@main
       - name: Setup .NET
         uses: v-jitenderpalsingh/setup-dotnet@test-659
         with:
           dotnet-version: '10.0.x'
 
-      - name: Check install-dotnet.sh permissions
-        run: ls -l externals/install-dotnet.sh
+      - name: Check installer permissions
+        run: ls -l "$RUNNER_TEMP/../_actions/v-jitenderpalsingh/setup-dotnet/test-659/externals/install-dotnet.sh"
