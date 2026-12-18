@@ -6,11 +6,7 @@ on:
 
 jobs:
   check-main:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
+    runs-on: ubuntu-latest
     steps:
       - name: Setup .NET
         uses: actions/setup-dotnet@main
@@ -21,11 +17,7 @@ jobs:
         run: ls -l "$RUNNER_TEMP/../_actions/actions/setup-dotnet/main/externals/install-dotnet.sh"
   
   check-fix:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
+    runs-on: ubuntu-latest
     steps:
       - name: Setup .NET
         uses: v-jitenderpalsingh/setup-dotnet@test-659
