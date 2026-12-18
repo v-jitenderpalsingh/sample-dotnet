@@ -1,0 +1,38 @@
+name: Check installer permissions
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  check-main:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@main
+      - name: Setup .NET
+        uses: actions/setup-dotnet@main
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Check install-dotnet.sh permissions
+        run: ls -l externals/install-dotnet.sh
+  
+  check-fix:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@main
+      - name: Setup .NET
+        uses: v-jitenderpalsingh/setup-dotnet@test-659
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Check install-dotnet.sh permissions
+        run: ls -l externals/install-dotnet.sh

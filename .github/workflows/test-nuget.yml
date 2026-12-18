@@ -1,7 +1,6 @@
 name: Reproduce missing NuGet annotation
 
 on:
-  push:
   workflow_dispatch:
 
 permissions:
